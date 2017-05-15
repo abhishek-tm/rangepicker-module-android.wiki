@@ -28,7 +28,8 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 * To set a particular date for custom selection, pass **Calendar** instance of any date to intent.
 ```java
   Calendar calendar = Calendar.getInstance();
-  calendar.add(Calendar.YEAR, -2);
+  calendar.set(Calendar.DATE, 12);
+  calendar.set(Calendar.MONTH, 1);
   intent.putExtra(TimePicker.DAY, calendar);
 ```
 
