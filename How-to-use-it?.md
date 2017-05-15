@@ -1,3 +1,4 @@
+### Default Implementation
 This range picker is an 'Activity for Results'. So simply launch it with a response code like below...
 
 ```java
@@ -14,5 +15,27 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         Calendar to = (Calendar) data.getSerializableExtra(TimePicker.TO);
     }
 }
+```
+
+***
+
+### Customizations
+* If you want to set custom date and time format for preview, you can simply pass it to intent.
+
+```java
+  intent.putExtra(TimePicker.TIME_FORMAT, new SimpleDateFormat("hh:mm a"));
+  intent.putExtra(TimePicker.DATE_FORMAT, new SimpleDateFormat("dd MMM yyyy"));
+```
+
+* To select particular preset, pass enumeration. 
+```java
+  intent.putExtra(TimePicker.FILTER, TimePicker.Filter.TODAY);
+```
+
+* To set a particular date for custom selection, provide date to activity.
+```java
+  Calendar calendar = Calendar.getInstance();
+  calendar.add(Calendar.YEAR, -2);
+  intent.putExtra(TimePicker.DAY, calendar);
 ```
 That's all! :wink:
