@@ -17,8 +17,6 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
 }
 ```
 
-***
-
 ### Customizations
 * If you want to set custom date and time format for preview, you can simply pass it to intent.
 
@@ -27,15 +25,16 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
   intent.putExtra(TimePicker.DATE_FORMAT, new SimpleDateFormat("dd MMM yyyy"));
 ```
 
-* To select particular preset, pass enumeration. 
-```java
-  intent.putExtra(TimePicker.FILTER, TimePicker.Filter.TODAY);
-```
-
-* To set a particular date for custom selection, provide date to activity.
+* To set a particular date for custom selection, pass **Calendar** instance of any date to intent.
 ```java
   Calendar calendar = Calendar.getInstance();
   calendar.add(Calendar.YEAR, -2);
   intent.putExtra(TimePicker.DAY, calendar);
 ```
-That's all! :wink:
+
+* To select particular preset, pass enumeration. 
+```java
+  intent.putExtra(TimePicker.FILTER, TimePicker.Filter.TODAY);
+```
+
+That's all!
